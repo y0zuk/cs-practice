@@ -1,6 +1,10 @@
 from pathlib import Path
 
+import numpy as np
+
 from load_data import load_data
+from numpy_stats import measurement_table, numpy_report
+from plot_charts import plot_histogram, plot_scatter, plot_species, plot_years
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -64,11 +68,20 @@ def make_answers(rows):
 
 def main():
     rows = load_data(PROJECT / "data" / "source.csv")
-    answers = make_answers(rows)
+    masses = np.array([row["body_mass_g"] for row in rows if row["body_mass_g"] is not None])
+    table = measurement_table(rows)
+    answers = make_answers(rows) + "\n" + numpy_report(masses, table)
     print(answers, end="")
     result_dir = PROJECT / "results"
     result_dir.mkdir(exist_ok=True)
     (result_dir / "answers.txt").write_text(answers, encoding="utf-8")
+
+    charts_dir = PROJECT / "charts"
+    charts_dir.mkdir(exist_ok=True)
+    plot_years(mean_mass_by(rows, "year"), charts_dir / "01_mass_by_year.png")
+    plot_species(mean_mass_by(rows, "species"), charts_dir / "02_mass_by_species.png")
+    plot_histogram(masses, charts_dir / "03_mass_histogram.png")
+    plot_scatter(table, charts_dir / "04_mass_and_flipper.png")
 
 
 if __name__ == "__main__":
