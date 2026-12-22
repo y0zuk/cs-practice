@@ -35,3 +35,23 @@ def plot_species(by_species, path):
     ax.set_axisbelow(True)
     ax.grid(axis="y", alpha=0.25)
     save_figure(fig, path)
+
+
+def plot_histogram(masses, path):
+    fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
+    ax.hist(masses, bins=12, color="#4895a5", edgecolor="white")
+    ax.set(title="Распределение массы пингвинов", xlabel="Масса, г",
+           ylabel="Число наблюдений")
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.25)
+    save_figure(fig, path)
+
+
+def plot_scatter(table, path):
+    fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
+    ax.scatter(table[:, 0], table[:, 1], s=23, alpha=0.58, color="#1c6384",
+               edgecolors="none")
+    ax.set(title="Длина ласты и масса пингвина", xlabel="Длина ласты, мм",
+           ylabel="Масса, г")
+    ax.grid(alpha=0.2)
+    save_figure(fig, path)
